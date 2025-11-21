@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOLD Foundation Website Proposal - DIGISOAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Modal for portfolio images -->
+    <div id="portfolioModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="modalCaption" class="modal-caption"></div>
+    </div>
+
+    <header>
+        <img src="assets/images/digisoal-logo.png" alt="DIGISOAL Logo" class="logo">
+        <div class="contact">
+            <strong>DIGISOAL</strong><br>
+            Innovative Digital Solutions<br>
+            +27 66 160 7344 | mkhulosoal@gmail.com
+        </div>
+    </header>
+
+    <div class="step-indicator">
+        <div class="step active">1</div>
+        <div class="step">2</div>
+        <div class="step">3</div>
+        <div class="step">4</div>
+        <div class="progress-line" id="progressLine"></div>
+        <div class="step-label" style="left: 0;">Configure</div>
+        <div class="step-label" style="left: calc(33% - 33px);">Review</div>
+        <div class="step-label" style="left: calc(66% - 33px);">Legal</div>
+        <div class="step-label" style="left: calc(100% - 100px);">Pay</div>
+    </div>
+
+    <h1>BOLD Foundation Website Proposal</h1>
+    <p class="intro">Tailored for your youth development mission in sports, education, arts, and community impact. Select options below for a dynamic calculation of costs, timeframes, and phases.</p>
+
+    <!-- Portfolio Section -->
+    <div class="section portfolio-section">
+        <h3>Our Portfolio</h3>
+        <p>Here are examples of websites we've created for organizations across different sectors. Click on any image to view it in full size.</p>
+        <div class="portfolio-grid">
+            <div class="portfolio-item" onclick="openModal('assets/images/portfolio1-drgwen.png', 'Dr Gwen Ramokgopa & Associates - Healthcare Consultancy Website')">
+                <img src="assets/images/portfolio1-drgwen.png" alt="Dr Gwen Ramokgopa & Associates Website">
+                <div class="portfolio-content">
+                    <h4>Dr Gwen Ramokgopa & Associates</h4>
+                    <p>A professional healthcare consultancy website featuring news updates, service information, and COVID-19 resources.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Healthcare</span>
+                        <span class="tag">Consultancy</span>
+                        <span class="tag">News Portal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-item" onclick="openModal('assets/images/portfolio2-ulsa.png', 'UNISA Law Student Association - Education Platform')">
+                <img src="assets/images/portfolio2-ulsa.png" alt="UNISA Law Student Association Website">
+                <div class="portfolio-content">
+                    <h4>UNISA Law Student Association</h4>
+                    <p>A student association platform providing resources, announcements, and membership services for law students.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Education</span>
+                        <span class="tag">Student Association</span>
+                        <span class="tag">Membership Portal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-item" onclick="openModal('assets/images/portfolio3-tebuciko.png', 'Tebuciko Group - eCommerce Platform')">
+                <img src="assets/images/portfolio3-tebuciko.png" alt="Tebuciko Group Website">
+                <div class="portfolio-content">
+                    <h4>Tebuciko Group</h4>
+                    <p>An eCommerce platform for school uniform sales with product catalog, shopping cart, and delivery information.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">eCommerce</span>
+                        <span class="tag">Retail</span>
+                        <span class="tag">School Supplies</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form id="questionnaire">
+        <!-- Client Information -->
+        <div class="section">
+            <h3>Client Information</h3>
+            <label for="client_name">Your Name:</label>
+            <input type="text" id="client_name" name="client_name" required>
+
+            <label for="client_email">Email (for confirmation):</label>
+            <input type="email" id="client_email" name="client_email" required>
+
+            <label for="launch_date">Desired Launch Date:</label>
+            <input type="date" id="launch_date" name="launch_date" min="2025-11-16">
+        </div>
+
+        <!-- Theme Selection -->
+        <div class="section">
+            <h3>Theme (Blue/Yellow Branding)</h3>
+            <select id="theme" name="theme">
+                <option value="Vibrant Blue/Yellow" data-price="0" data-desc="Bright, energetic theme matching your profile colors.">Vibrant Blue/Yellow (Included)</option>
+                <option value="Sports-Oriented" data-price="2160" data-desc="Golf and sports-focused visuals with dynamic elements.">Sports-Oriented (R2,160)</option>
+                <option value="Charity Minimalist" data-price="1440" data-desc="Clean, professional look emphasizing mission and donations.">Charity Minimalist (R1,440)</option>
+                <option value="Custom Theme" data-price="4320" data-desc="Fully custom design based on your input.">Custom (R4,320)</option>
+            </select>
+        </div>
+
+        <!-- Style/Layout -->
+        <div class="section">
+            <h3>Style/Layout (mobile-responsive)</h3>
+            <select id="style" name="style">
+                <option value="Multi-Page" data-price="0" data-desc="Traditional navigation for detailed sections.">Multi-Page (Included)</option>
+                <option value="One-Page Scroller" data-price="720" data-desc="Modern single-page scroll.">One-Page Scroller (R720)</option>
+                <option value="Interactive with Animations" data-price="2880" data-desc="Animated elements for engaging youth content.">Interactive with Animations (R2,880)</option>
+            </select>
+        </div>
+
+        <!-- Pages -->
+        <div class="section">
+            <h3>Pages (Base Home, About, Contact: R7,200)</h3>
+            <label><input type="checkbox" class="page" value="Mission & Vision" data-price="1440" data-dependency="What We Do">Mission & Vision (R1,440) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Clearly communicates your purpose and goals. Essential for building trust with donors and partners.</span>
+                </span>
+            </label>
+            <div class="dependency-note" id="mission-dependency">Selecting this page automatically adds "What We Do" for a complete organizational overview.</div>
+            
+            <label><input type="checkbox" class="page" value="What We Do" data-price="1440" data-dependency="Projects">What We Do (R1,440) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Showcases your programs and initiatives. Helps visitors understand your impact areas.</span>
+                </span>
+            </label>
+            <div class="dependency-note" id="whatwedo-dependency">This page works best with "Projects" to demonstrate your actual work.</div>
+            
+            <label><input type="checkbox" class="page" value="Projects" data-price="1440" data-dependency="Impact Stories">Projects (R1,440) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Detailed view of your current and past initiatives. Essential for transparency and reporting to funders.</span>
+                </span>
+            </label>
+            <div class="dependency-note" id="projects-dependency">Consider adding "Impact Stories" to show the real-world results of these projects.</div>
+            
+            <label><input type="checkbox" class="page" value="Partners" data-price="1440">Partners (R1,440)
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Recognizes your supporters and builds credibility through association with established organizations.</span>
+                </span>
+            </label>
+            
+            <label><input type="checkbox" class="page" value="Events" data-price="1440" data-dependency="Event Registration">Events (R1,440) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Promote your fundraising events, workshops, and community activities. Drives participation and engagement.</span>
+                </span>
+            </label>
+            <div class="dependency-note" id="events-dependency">For event management, consider adding the "Event Registration" feature.</div>
+            
+            <label><input type="checkbox" class="page" value="Blog/News" data-price="2880" data-dependency="Newsletter Signup">Blog/News (R2,880) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Regular updates keep your website fresh, improve SEO, and demonstrate ongoing activity to supporters.</span>
+                </span>
+            </label>
+            <div class="dependency-note" id="blog-dependency">A blog works well with "Newsletter Signup" to build an engaged audience.</div>
+            
+            <label><input type="checkbox" class="page" value="Impact Stories" data-price="1800">Impact Stories/Testimonials (R1,800) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Powerful stories of changed lives. The most effective tool for emotional connection and donor conversion.</span>
+                </span>
+            </label>
+        </div>
+
+        <!-- Features -->
+        <div class="section">
+            <h3>Features (Fundraising & Community)</h3>
+            <label><input type="checkbox" class="feature" value="Donation Integration" data-price="4320" data-dependency="Recurring Donations">Donation Integration (R4,320) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Secure online donation system with multiple payment options. Essential for any nonprofit website.</span>
+                </span>
+            </label>
+            <div class="dependency-note" id="donation-dependency">Consider adding "Recurring Donations" to increase donor lifetime value.</div>
+            
+            <label><input type="checkbox" class="feature" value="Recurring Donations" data-price="3000">Recurring Donation Support (R3,000) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Monthly giving options provide predictable income and higher donor retention rates.</span>
+                </span>
+            </label>
+            
+            <label><input type="checkbox" class="feature" value="Event Registration" data-price="3600">Event Registration (R3,600) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Streamline event management with online registration, ticketing, and automated confirmations.</span>
+                </span>
+            </label>
+            
+            <label><input type="checkbox" class="feature" value="Newsletter Signup" data-price="2160">Newsletter Signup (R2,160)
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Build your email list for ongoing communication, fundraising appeals, and impact reporting.</span>
+                </span>
+            </label>
+            
+            <label><input type="checkbox" class="feature" value="Photo/Video Gallery" data-price="1440">Photo/Video Gallery (R1,440) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Visual evidence of your work. Increases engagement and helps donors see their impact.</span>
+                </span>
+            </label>
+            
+            <label><input type="checkbox" class="feature" value="SEO Optimization" data-price="2880">SEO Optimization (R2,880) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Improve your visibility in search results to attract more donors, volunteers, and beneficiaries.</span>
+                </span>
+            </label>
+            
+            <label><input type="checkbox" class="feature" value="Social Media Integration" data-price="1440">Social Media Integration (R1,440) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Connect your website with social platforms to expand reach and facilitate content sharing.</span>
+                </span>
+            </label>
+            
+            <label><input type="checkbox" class="feature" value="Volunteer Signup" data-price="2400">Volunteer Signup (R2,400) <span class="recommended">(recommended)</span>
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Streamline volunteer recruitment with online forms, scheduling, and automated communications.</span>
+                </span>
+            </label>
+            
+            <label><input type="checkbox" class="feature" value="Accessibility Tools" data-price="1800">Accessibility Tools (R1,800)
+                <span class="tooltip info-icon">i
+                    <span class="tooltiptext">Ensure your website is usable by people with disabilities. Expands your audience and demonstrates inclusivity.</span>
+                </span>
+            </label>
+        </div>
+
+        <!-- Hosting & Maintenance Bundle -->
+        <div class="section">
+            <h3>Essential Hosting & Maintenance Bundle <span class="required-note">(Required)</span></h3>
+            <div class="bundle-option">
+                <label><input type="checkbox" id="hosting_bundle" checked> Complete Hosting & Maintenance Package (R9,000/year)</label>
+                <p>Includes: Premium Hosting, Professional Email Setup (5 accounts), Advanced Security Suite, SSL Certificate, <strong>Annual Maintenance</strong></p>
+                <p><em>This bundle is required for your website to function securely and professionally. The first year is included in your initial payment.</em></p>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary" id="summary">
+            <h2>Project Summary</h2>
+            <div class="summary-details" id="selected_items"></div>
+            <p class="cost-highlight" id="total_cost"></p>
+            <p class="cost-highlight" id="recurring_total"></p>
+            
+            <div class="payment-breakdown">
+                <h4>Payment Breakdown</h4>
+                <p id="development_cost"></p>
+                <p id="hosting_cost"></p>
+                <p id="discount_amount"></p>
+                <p class="cost-highlight" id="initial_payment"></p>
+            </div>
+            
+            <div class="cost-highlight" id="discount_message" style="display: none;"></div>
+            <div class="summary-details">
+                <p id="payment_terms"><strong>Payment Terms:</strong> 50% development deposit + full first-year hosting bundle required to begin work. Remaining 50% development cost due before launch.</p>
+                <p id="estimated_timeframe"></p>
+                <p id="project_phases">
+                    <strong>Project Phases:</strong><br>
+                    1. Planning & Discovery (1-2 days)<br>
+                    2. Design & Branding (3-5 days)<br>
+                    3. Development & Implementation (5-7 days)<br>
+                    4. Testing & Refinement (2-3 days)<br>
+                    5. Launch & Training (1 day)
+                </p>
+            </div>
+        </div>
+
+        <button type="button" id="submitProposal">Generate Proposal & Continue</button>
+    </form>
+
+    <!-- Legal Agreement Section -->
+    <div class="legal-section" id="legalSection">
+        <h2>Service Level Agreement & Legal Terms</h2>
+        <div class="legal-content">
+            <h3>DIGISOAL Service Level Agreement</h3>
+            <p><strong>Effective Date:</strong> Upon payment confirmation</p>
+            
+            <h4>1. Services Provided</h4>
+            <p>DIGISOAL agrees to provide website development services as detailed in the project proposal. This includes design, development, testing, and deployment of the website.</p>
+            
+            <h4>2. Payment Terms</h4>
+            <p>Client agrees to pay 50% of the development cost as a deposit before work commences. The remaining 50% is due before website launch. Annual hosting and maintenance fees are payable in advance.</p>
+            
+            <h4>3. Project Timeline</h4>
+            <p>The project will be completed within the estimated timeframe specified in the proposal, subject to client providing required materials and feedback in a timely manner.</p>
+            
+            <h4>4. Intellectual Property</h4>
+            <p>Upon full payment, client receives full ownership of the custom-developed website. DIGISOAL retains the right to display the work in its portfolio.</p>
+            
+            <h4>5. Hosting & Maintenance</h4>
+            <p>The website requires DIGISOAL's hosting bundle for optimal performance and security. Maintenance includes regular updates, security monitoring, and technical support.</p>
+            
+            <h4>6. Termination</h4>
+            <p>Either party may terminate this agreement with 30 days written notice. Upon termination, client will pay for all work completed to date.</p>
+            
+            <h4>7. Limitation of Liability</h4>
+            <p>DIGISOAL's liability is limited to the amount paid for services. We are not liable for indirect damages or business losses.</p>
+            
+            <h4>8. South African Regulations</h4>
+            <p>This agreement is governed by the laws of South Africa and complies with the Protection of Personal Information Act (POPIA) and Electronic Communications and Transactions Act.</p>
+            
+            <h4>9. Dispute Resolution</h4>
+            <p>Any disputes will be resolved through mediation in Johannesburg, South Africa before pursuing legal action.</p>
+            
+            <h4>10. Quote Validity</h4>
+            <p>This proposal is valid for 30 days from the date of submission. Discounts are only applicable as specified in the payment options.</p>
+            
+            <p><strong>By proceeding with payment, you acknowledge that you have read, understood, and agree to these terms.</strong></p>
+        </div>
+        
+        <div class="legal-checkbox">
+            <input type="checkbox" id="agreeLegal" required>
+            <label for="agreeLegal">I have read and agree to the Service Level Agreement, Terms of Service, and understand that this agreement is binding under South African law.</label>
+        </div>
+        
+        <button type="button" id="proceedToPayment">Proceed to Payment Options</button>
+    </div>
+
+    <div class="payment-section" id="paymentSection">
+        <h2>Choose Your Payment Option</h2>
+        <p>Select how you'd like to proceed with your deposit payment:</p>
+        
+        <div class="quote-validity">
+            <p><strong>Quote Validity:</strong> This proposal is valid for 30 days from today's date.</p>
+        </div>
+        
+        <div class="payment-options">
+            <div class="payment-option" id="optionImmediate">
+                <h3>Pay Now & Save 30%</h3>
+                <span class="discount-badge">30% OFF Development Cost</span>
+                <p>Complete your payment immediately to secure the maximum discount and start your project right away.</p>
+                <p><strong>Best Value - Recommended</strong></p>
+                <div id="immediate-payment-amount" class="cost-highlight"></div>
+            </div>
+            
+            <div class="payment-option" id="option7Days">
+                <h3>Pay Within 7 Days & Save 20%</h3>
+                <span class="discount-badge">20% OFF Development Cost</span>
+                <p>We'll email you a payment link valid for 7 days. Your discount will be locked in during this period.</p>
+                <p><strong>Good Value - Flexible</strong></p>
+                <div id="7days-payment-amount" class="cost-highlight"></div>
+            </div>
+            
+            <div class="payment-option" id="optionLater">
+                <h3>Pay Later - Standard Rate</h3>
+                <p>We'll email you a proposal with standard pricing. Payment can be made anytime within 30 days.</p>
+                <p><em>Note: Standard rates apply without discount</em></p>
+                <div id="later-payment-amount" class="cost-highlight"></div>
+            </div>
+        </div>
+        
+        <!-- Bank Transfer Details (Only shown for Pay Later option) -->
+        <div class="bank-details" id="bankDetails">
+            <h4>Bank Transfer Details</h4>
+            <p><strong>Bank:</strong> Capitec</p>
+            <p><strong>Account Type:</strong> Savings</p>
+            <p><strong>Account Number:</strong> 1499229958</p>
+            <p><strong>Branch Code:</strong> 470010</p>
+            <p><strong>Reference:</strong> BOLD + Your Name</p>
+            <p class="payment-note"><strong>Important:</strong> Bank transfers are only accepted for the "Pay Later" option at standard rates. Discounted rates require online payment within the specified timeframe.</p>
+        </div>
+        
+        <div id="payment-form" style="display: none;">
+            <p>You'll be redirected to our secure payment page to complete your transaction.</p>
+            <button id="payButton">Proceed to Secure Payment</button>
+        </div>
+        
+        <button id="confirmPaymentOption" style="display: none;">Confirm Payment Option</button>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        <h2>Proposal Sent Successfully!</h2>
+        <p id="successMessageText">Thank you for your deposit. Your project is now confirmed and we'll begin work immediately.</p>
+        <p>You'll receive a confirmation email with all the details and next steps shortly.</p>
+        <div class="progress-bar">
+            <div class="progress" id="successProgress"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 DIGISOAL. Empowering Nonprofits Digitally. All rights reserved.</p>
+        <p>Compliant with South African POPIA & ECT Act regulations</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
